@@ -1,0 +1,459 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Bears Tax — an independent recount</title>
+<meta name="description" content="Warren Sharp said Bears opponents are the least-penalized team in football. We recounted four seasons of NFL play-by-play to check.">
+<meta property="og:title" content="The Bears Tax — an independent recount">
+<meta property="og:description" content="Four seasons of NFL play-by-play, recounted from source. Net penalty yards: −795, worst in the league by 211.">
+<meta property="og:type" content="article">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Inter:wght@400;500;600&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0B162A; --navy-2:#132540; --navy-3:#1C3355;
+  --orange:#C83803; --orange-lt:#E9631F; --orange-pale:#F4A07A;
+  --ink:#EEF3FA; --ink-2:#A9BBD3; --ink-3:#7B8FAB;
+  --rule:rgba(169,187,211,.18);
+  --max:940px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--navy);color:var(--ink);
+  font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  font-size:17px;line-height:1.7;-webkit-font-smoothing:antialiased}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+h1,h2,h3,.disp{font-family:"Barlow Condensed",Impact,sans-serif;font-weight:700;
+  letter-spacing:.01em;line-height:1.05;text-transform:uppercase;margin:0}
+a{color:var(--orange-pale);text-decoration:none;border-bottom:1px solid rgba(244,160,122,.35)}
+a:hover{color:#fff;border-bottom-color:#fff}
+code{font-family:"Roboto Mono",monospace;font-size:.86em;color:var(--orange-pale);
+  background:rgba(200,56,3,.12);padding:1px 5px;border-radius:3px}
+
+/* stripes */
+.stripes{height:8px;display:flex}
+.stripes i{flex:1}
+.stripes i:nth-child(odd){background:var(--orange)}
+.stripes i:nth-child(even){background:var(--navy-3)}
+
+header{padding:56px 0 44px;border-bottom:1px solid var(--rule)}
+.badge{display:inline-flex;align-items:center;gap:10px;margin-bottom:22px}
+.mono-c{width:44px;height:44px;border-radius:50%;border:2.5px solid var(--orange);
+  display:flex;align-items:center;justify-content:center;
+  font-family:"Barlow Condensed",serif;font-size:26px;font-weight:700;color:var(--orange);
+  padding-left:1px}
+.kicker{font-size:12px;letter-spacing:.22em;color:var(--ink-3);text-transform:uppercase}
+h1{font-size:clamp(46px,9vw,92px);color:#fff}
+h1 em{font-style:normal;color:var(--orange-lt)}
+.sub{font-size:20px;color:var(--ink-2);max-width:62ch;margin:20px 0 0;line-height:1.55}
+.byline{margin-top:26px;font-size:14px;color:var(--ink-3)}
+
+.hero-num{display:flex;flex-wrap:wrap;gap:14px;margin-top:38px}
+.hn{flex:1;min-width:170px;background:var(--navy-2);border-radius:10px;padding:16px 18px;
+  border-left:3px solid var(--orange)}
+.hn .l{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)}
+.hn .v{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:46px;
+  line-height:1;margin-top:6px;font-variant-numeric:tabular-nums;color:#fff}
+.hn .n{font-size:13px;color:var(--ink-3);margin-top:4px}
+
+section{padding:52px 0;border-bottom:1px solid var(--rule)}
+h2{font-size:clamp(30px,5vw,44px);color:#fff;margin-bottom:6px}
+.h2sub{font-size:14px;letter-spacing:.16em;text-transform:uppercase;color:var(--orange-lt);
+  margin-bottom:20px}
+p{margin:0 0 18px;max-width:70ch;color:var(--ink-2)}
+p strong{color:#fff;font-weight:600}
+
+/* plate */
+.plate{background:var(--navy-2);border-radius:12px;overflow:hidden;margin:30px 0 14px}
+.plate-hd{background:var(--navy-3);padding:14px 20px;display:flex;align-items:center;gap:14px;
+  flex-wrap:wrap}
+.plate-hd .num{font-size:11px;letter-spacing:.18em;color:var(--ink-3);text-transform:uppercase}
+.plate-hd .ttl{font-family:"Barlow Condensed",sans-serif;font-size:23px;font-weight:600;
+  color:#fff;text-transform:uppercase;line-height:1.1}
+.plate-hd .sc{margin-left:auto;font-size:12px;color:var(--ink-3);text-align:right}
+.chip{display:inline-block;background:var(--orange);color:#2A0B00;font-size:11px;
+  font-weight:600;padding:2px 9px;border-radius:4px;margin-top:3px}
+.plate-body{padding:20px}
+.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:13px;color:var(--ink-2);margin-bottom:14px}
+.legend span{display:flex;align-items:center;gap:6px}
+.sw{width:11px;height:11px;border-radius:2px;flex:none}
+.sw.dot{border-radius:50%}
+.tri{width:0;height:0;border-left:6px solid transparent;border-right:6px solid transparent;
+  border-bottom:10px solid var(--orange-lt)}
+.dash{width:18px;height:0;border-top:2px dashed var(--ink-3)}
+.cw{position:relative;width:100%}
+.prov{font-size:12.5px;color:var(--ink-3);line-height:1.6;padding:14px 20px;
+  border-top:1px solid var(--rule);margin:0}
+
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;
+  margin-bottom:18px}
+.kpi{background:var(--navy-3);border-radius:8px;padding:13px 15px}
+.kpi.hi{border-left:3px solid var(--orange)}
+.kpi .l{font-size:12px;color:var(--ink-3)}
+.kpi .v{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:32px;line-height:1.1;
+  margin-top:3px;font-variant-numeric:tabular-nums;color:#fff}
+.kpi .n{font-size:11.5px;color:var(--ink-3);margin-top:2px}
+
+table{width:100%;border-collapse:collapse;font-size:15px;margin:22px 0}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--rule)}
+th{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);font-weight:600}
+td{color:var(--ink-2)}
+td.n{font-variant-numeric:tabular-nums;font-family:"Roboto Mono",monospace;font-size:14px}
+tr td:last-child{color:#fff}
+.ok{color:#5FCF8A;font-weight:600}
+.no{color:var(--orange-lt);font-weight:600}
+
+.callout{background:var(--navy-2);border-left:4px solid var(--orange);border-radius:0 10px 10px 0;
+  padding:20px 24px;margin:26px 0}
+.callout h3{font-size:24px;color:#fff;margin-bottom:8px}
+.callout p:last-child{margin-bottom:0}
+
+footer{padding:44px 0 60px;font-size:14px;color:var(--ink-3)}
+footer p{color:var(--ink-3);font-size:14px}
+@media(max-width:640px){
+  body{font-size:16px}
+  .hn .v{font-size:38px}
+  .plate-hd .sc{margin-left:0;text-align:left;width:100%}
+  table{font-size:13.5px}
+  th,td{padding:8px 6px}
+}
+</style>
+</head>
+<body>
+
+<div class="stripes"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+
+<header>
+  <div class="wrap">
+    <div class="badge">
+      <div class="mono-c">C</div>
+      <div class="kicker">Chicago &middot; 2022&ndash;2025 &middot; 1,087 games</div>
+    </div>
+    <h1>The Bears<br><em>Tax</em></h1>
+    <p class="sub">Warren Sharp said Bears opponents are the least-penalized team in football.
+    Rather than take the screenshots at their word, we pulled four seasons of NFL play-by-play
+    and counted every flag again from source.</p>
+    <p class="byline">Independent replication &middot; data retrieved 23 August 2026 &middot;
+      <a href="#methods">methods &amp; code</a></p>
+
+    <div class="hero-num">
+      <div class="hn"><div class="l">Bears net penalty yards</div><div class="v">&minus;795</div>
+        <div class="n">worst of 32 clubs</div></div>
+      <div class="hn"><div class="l">Gap to 31st place</div><div class="v">211</div>
+        <div class="n">yards clear of the Jets</div></div>
+      <div class="hn"><div class="l">Below league mean</div><div class="v">2.05&sigma;</div>
+        <div class="n">mean 0, sd 388</div></div>
+    </div>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <div class="h2sub">The claim</div>
+    <h2>Somebody is not getting the calls</h2>
+    <p>In May 2026, <a href="https://x.com/SharpFootball/status/2052748817255014541">Warren Sharp
+    posted a thread</a> arguing that Chicago pays a hidden penalty tax: their opponents get flagged
+    less than anyone else's, and their own offense gets almost no help from the officials. The thread
+    ran thirteen posts and 1.5&nbsp;million views. The numbers were presented as screenshots
+    without a public dataset behind them.</p>
+    <p>So we rebuilt it. Every figure on this page comes from the
+    <a href="https://github.com/nflverse/nflverse-data">nflverse</a> play-by-play release &mdash;
+    nflfastR's parse of the NFL's own GSIS feed &mdash; recounted independently for the 2022 through
+    2025 regular seasons. <strong>Sharp's headline numbers hold up to the yard.</strong> One of his
+    claims does not, and the most obvious skeptical explanation for the whole pattern turns out
+    to be wrong.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="h2sub">Plate I</div>
+    <h2>Four seasons of net yards</h2>
+    <p>Net penalty yards is the cleanest single measure: yards assessed against a club's opponents,
+    minus yards assessed against the club, across every game it played. Chicago is not merely last.
+    The distance from Chicago to 31st place is larger than the distance from 31st to roughly 20th.</p>
+
+    <div class="plate">
+      <div class="plate-hd">
+        <div><div class="num">Plate I</div><div class="ttl">Net penalty yards</div></div>
+        <div class="sc">32 clubs &middot; 1,087 games<br><span class="chip">2022&ndash;2025 reg.</span></div>
+      </div>
+      <div class="plate-body">
+        <div class="legend">
+          <span><i class="sw" style="background:#E9631F"></i>Chicago Bears &minus;795</span>
+          <span><i class="sw" style="background:#6E93C4"></i>Other 31 clubs</span>
+          <span><i class="dash"></i>League mean (0)</span>
+        </div>
+        <div class="cw" style="height:360px"><canvas id="p1" role="img" aria-label="Column chart of net penalty yards by team 2022 to 2025. Chicago worst at minus 795, then the Jets at minus 584, Tennessee minus 493. Minnesota best at plus 817.">Chicago −795 net penalty yards, worst in the NFL; Minnesota best at +817.</canvas></div>
+      </div>
+      <p class="prov">Source: nflverse-data <code>pbp</code> release (nflfastR parse of NFL GSIS
+      play-by-play), 2022&ndash;2025, retrieved 23 Aug 2026. Method: accepted penalties, regular
+      season only; net = opponent yards minus own yards, summed over every game played. nflfastR
+      records one penalty per play, so offsetting flags are undercounted equally for all 32 clubs.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="h2sub">Plate II</div>
+    <h2>Which flags go missing</h2>
+    <p>Breaking the gap out by penalty type shows it is not spread evenly. It concentrates in the
+    judgment calls &mdash; pass interference, roughing, face mask, unnecessary roughness &mdash;
+    the ones an official chooses to throw rather than reacts to.</p>
+    <p>Two types run the other way, and they are on the chart because leaving them off would be
+    cheating: Bears opponents are flagged for defensive holding and illegal contact
+    <em>more</em> often than league average.</p>
+
+    <div class="plate">
+      <div class="plate-hd">
+        <div><div class="num">Plate II</div><div class="ttl">Flags drawn by Bears opponents</div></div>
+        <div class="sc">vs. league average<br><span class="chip">2022&ndash;2025 reg.</span></div>
+      </div>
+      <div class="plate-body">
+        <div class="legend">
+          <span><i class="sw" style="background:#E9631F"></i>Called less than average</span>
+          <span><i class="sw" style="background:#6E93C4"></i>Called more than average</span>
+          <span style="color:#7B8FAB">[n] = Chicago's rank, 1 = fewest drawn</span>
+        </div>
+        <div class="cw" style="height:460px"><canvas id="p2" role="img" aria-label="Diverging bar chart of penalties drawn by Bears opponents versus league average: face mask minus 53 percent, defensive pass interference minus 44, roughing the passer minus 40, unnecessary roughness minus 33, offensive pass interference minus 19, offensive holding minus 18, illegal use of hands minus 5, defensive holding plus 21, illegal contact plus 35.">Bears opponents drew 44% fewer DPI flags than average but 35% more illegal contact.</canvas></div>
+      </div>
+      <p class="prov">Source: as Plate I. Method: counts of accepted penalties committed by
+      Chicago's opponents across 68 games, as percent difference from the 32-club mean for the
+      same penalty type.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="h2sub">Plate III</div>
+    <h2>Testing the obvious answer</h2>
+    <p>Here is the honest skeptic's objection, and it is a good one: pass interference is drawn by
+    throwing deep. If the Bears rarely push the ball downfield, of course nobody gets called for
+    interference against them. No conspiracy required &mdash; just a conservative offense.</p>
+    <p><strong>It fails twice.</strong> First, Chicago threw the <strong>fifth most</strong> deep
+    balls in the league over these four seasons &mdash; 287 attempts of 20+ air yards &mdash; while
+    drawing the fewest interference flags in the league. Second, across all 32 clubs, deep-throw
+    volume barely predicts interference drawn at all. The fitted line is nearly flat and explains
+    under two percent of the variance.</p>
+
+    <div class="plate">
+      <div class="plate-hd">
+        <div><div class="num">Plate III</div><div class="ttl">The confounder test</div></div>
+        <div class="sc">deep throws &rarr; DPI drawn<br><span class="chip">2022&ndash;2025 reg.</span></div>
+      </div>
+      <div class="plate-body">
+        <div class="kpis">
+          <div class="kpi"><div class="l">Variance explained</div><div class="v">1.7%</div>
+            <div class="n">r = 0.13, p = 0.47</div></div>
+          <div class="kpi"><div class="l">Bears DPI predicted</div><div class="v">35</div>
+            <div class="n">from deep-throw volume</div></div>
+          <div class="kpi hi"><div class="l">Actual, and shortfall</div>
+            <div class="v">19 <span style="font-size:20px;color:#A9BBD3">(&minus;16)</span></div>
+            <div class="n">largest gap of 32 clubs</div></div>
+        </div>
+        <div class="legend">
+          <span><i class="sw dot" style="background:#E9631F"></i>Chicago (actual)</span>
+          <span><i class="tri"></i>Chicago (predicted)</span>
+          <span><i class="sw dot" style="background:#6E93C4"></i>Other 31 clubs</span>
+          <span><i class="dash"></i>Fitted line</span>
+        </div>
+        <div class="cw" style="height:400px"><canvas id="p3" role="img" aria-label="Scatter plot of deep pass attempts versus defensive pass interference flags drawn for 32 clubs. The fitted line is flat, r-squared 0.017. Chicago sits at 287 deep attempts and only 19 DPI drawn, far below the predicted 35.">Chicago threw the 5th most deep passes but drew the fewest DPI flags.</canvas></div>
+      </div>
+      <p class="prov">Source: as Plate I. Method: deep attempt = charted air yards &ge; 20 on a pass
+      play; DPI drawn = accepted defensive pass interference by the opponent while that club had
+      possession. Ordinary least squares, n = 32 clubs; dashed line is the fit, vertical drop marks
+      Chicago's residual. A flat fit means deep volume is a weak predictor for every club, not just
+      Chicago. Roughing shows the same non-relationship against dropbacks (r = 0.12, p = 0.53).</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="h2sub">Verification</div>
+    <h2>Claim by claim</h2>
+    <p>Sharp's headline figures were recounted from the play-by-play, not copied from his posts.
+    They replicate almost exactly.</p>
+
+    <table>
+      <thead><tr><th>Claim in the thread</th><th>Independent recount</th><th style="width:70px">Result</th></tr></thead>
+      <tbody>
+        <tr><td>678 opponent penalty yards in 2025, fewest</td><td class="n">678, rank 1</td><td class="ok">match</td></tr>
+        <tr><td>Net penalty yards since 2022: &minus;795, worst</td><td class="n">&minus;795, worst</td><td class="ok">match</td></tr>
+        <tr><td>Next-worst Jets at &minus;584</td><td class="n">&minus;584</td><td class="ok">match</td></tr>
+        <tr><td>1.3 first downs per game via penalty, fewest</td><td class="n">1.32, rank 1</td><td class="ok">match</td></tr>
+        <tr><td>Roughing called on Bears QBs: 7 total</td><td class="n">7</td><td class="ok">match</td></tr>
+        <tr><td>Roughing called on Bears: 17, #2 most</td><td class="n">17, rank 2</td><td class="ok">match</td></tr>
+        <tr><td>Opponent pass interference #1 fewest</td><td class="n">rank 1 &middot; 19 vs 33.7 mean</td><td class="ok">match</td></tr>
+        <tr><td>Opponent unnecessary roughness #3 fewest</td><td class="n">rank 3</td><td class="ok">match</td></tr>
+        <tr><td>Opponent offensive holding #4 fewest</td><td class="n">rank 4</td><td class="ok">match</td></tr>
+        <tr><td>2024 opponent penalty yards #7 fewest</td><td class="n">rank 6</td><td class="no">tie edge</td></tr>
+        <tr><td>Opponent roughing the passer #2 fewest</td><td class="n">rank 1</td><td class="no">tie edge</td></tr>
+        <tr><td>Opponent offenses #4 <em>most</em> first downs via penalty</td><td class="n">rank 28 &middot; 101 in 68 g</td><td class="no">fails</td></tr>
+      </tbody>
+    </table>
+
+    <div class="callout">
+      <h3>The one that inverts</h3>
+      <p>The thread claims opponent offenses facing Chicago rank fourth-most in first downs gained by
+      penalty &mdash; the Bears squeezed on both sides of the ball. They rank <strong>28th</strong>:
+      101 first downs in 68 games, 1.49 per game, below the 1.72 league average. The actual leaders
+      are Detroit (156), Denver (147), the Jets and Titans (145). The Bears defense gives up
+      <em>few</em> penalty first downs, and this is the weakest brick in the thread.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="h2sub">Season by season</div>
+    <h2>Not one bad year</h2>
+    <p>2024 is the only season where the pattern softens, and even then Chicago sits sixth-fewest
+    while taking more penalty yardage than it draws. Every season is negative.</p>
+    <table>
+      <thead><tr><th>Season</th><th>Opp. penalty yds</th><th>Rank</th><th>League mean</th><th>Bears' own</th><th>Net</th></tr></thead>
+      <tbody>
+        <tr><td>2022</td><td class="n">647</td><td class="n">1</td><td class="n">780.0</td><td class="n">754</td><td class="n">&minus;107</td></tr>
+        <tr><td>2023</td><td class="n">530</td><td class="n">1</td><td class="n">799.7</td><td class="n">853</td><td class="n">&minus;323</td></tr>
+        <tr><td>2024</td><td class="n">794</td><td class="n">6</td><td class="n">885.4</td><td class="n">867</td><td class="n">&minus;73</td></tr>
+        <tr><td>2025</td><td class="n">678</td><td class="n">1</td><td class="n">868.0</td><td class="n">970</td><td class="n">&minus;292</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="h2sub">The limit</div>
+    <h2>What this does not prove</h2>
+    <p>It does not prove bias. Chicago committed <strong>3,444 penalty yards of its own</strong> over
+    these four seasons on 409 flags. A badly disciplined team draws its own laundry, and may well
+    play a style that generates fewer opponent flags for reasons no official controls.</p>
+    <p>Rate normalization does not rescue the skeptical read &mdash; Bears opponents drew 4.30 flags
+    per 100 snaps against a 4.88 league mean, still rank one &mdash; but plenty remains untested:
+    officiating-crew assignment, home and away splits, down-and-distance mix, opponent identity,
+    pace, and the prior question of whether drawing penalties is even a repeatable team skill from
+    one year to the next.</p>
+    <p><strong>The pattern is real, it is extreme, and it survives the obvious explanations.
+    The cause is unresolved.</strong> The most promising next pull is nflverse's officials table:
+    if this concentrates in a handful of crews, that is a very different story from it being
+    spread evenly across all of them.</p>
+  </div>
+</section>
+
+<section id="methods">
+  <div class="wrap">
+    <div class="h2sub">Methods</div>
+    <h2>Reproduce it yourself</h2>
+    <p>Two scripts. <code>fetch.py</code> pulls four parquet files from the nflverse release;
+    <code>analysis.py</code> derives every number on this page into <code>findings.json</code>.
+    Nothing here is typed by hand into the charts.</p>
+    <pre style="background:var(--navy-2);border-radius:8px;padding:16px 18px;overflow-x:auto;
+      font-family:'Roboto Mono',monospace;font-size:13.5px;color:var(--ink-2);line-height:1.65"><code style="background:none;color:inherit;padding:0">git clone https://github.com/jvkenny/bears-tax
+cd bears-tax
+python3 fetch.py
+uv run --with pandas --with pyarrow --with scipy python analysis.py</code></pre>
+    <p><strong>Scope.</strong> Regular season only, 2022&ndash;2025, 1,087 games, 32 clubs,
+    accepted penalties only. <strong>Attribution.</strong> A penalty is charged to the club that
+    committed it, within every game the club in question played.
+    <strong>Known limitation.</strong> nflfastR records a single penalty per play, so offsetting and
+    double-flag plays are undercounted &mdash; identically for all 32 clubs, which cannot generate a
+    club-specific bias in the direction observed.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>Original claims by <a href="https://x.com/SharpFootball/status/2052748817255014541">Warren
+    Sharp (@SharpFootball)</a>, May 2026 &mdash; this page is an independent check of his work,
+    not a reproduction of it. Data from the
+    <a href="https://github.com/nflverse/nflverse-data">nflverse</a> play-by-play release
+    (nflfastR / NFL GSIS), retrieved 23 August 2026.</p>
+    <p>Code and findings: <a href="https://github.com/jvkenny/bears-tax">github.com/jvkenny/bears-tax</a>.
+    Not affiliated with, endorsed by, or sponsored by the Chicago Bears or the National Football
+    League. Team colors used for design only; no team marks reproduced.</p>
+  </div>
+</footer>
+
+<div class="stripes"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script>
+(function(){
+  var ORANGE='#E9631F', NAVY='#6E93C4', MUTED='#7B8FAB', GRID='rgba(169,187,211,.14)',
+      ZERO='rgba(169,187,211,.45)';
+  Chart.defaults.font.family="Inter, system-ui, sans-serif";
+  Chart.defaults.color=MUTED;
+
+  var net=[['CHI',-795],['NYJ',-584],['TEN',-493],['NE',-454],['BAL',-416],['DEN',-308],['KC',-307],['ARI',-271],['HOU',-268],['PHI',-229],['SF',-205],['NO',-165],['DET',-143],['CLE',-127],['CAR',-80],['SEA',-76],['BUF',-19],['MIA',4],['WAS',62],['DAL',73],['NYG',75],['LV',91],['JAX',260],['PIT',289],['IND',342],['TB',358],['ATL',362],['GB',368],['LAC',385],['CIN',670],['LA',784],['MIN',817]];
+
+  new Chart(document.getElementById('p1'),{type:'bar',
+    data:{labels:net.map(function(r){return r[0]}),
+      datasets:[{data:net.map(function(r){return r[1]}),
+        backgroundColor:net.map(function(r){return r[0]==='CHI'?ORANGE:NAVY}),
+        borderRadius:3,borderSkipped:false,maxBarThickness:18}]},
+    options:{responsive:true,maintainAspectRatio:false,layout:{padding:{top:6}},
+      plugins:{legend:{display:false},tooltip:{callbacks:{label:function(c){var v=c.parsed.y;
+        return (v<0?'−':'+')+Math.abs(v).toLocaleString()+' net penalty yards'}}}},
+      scales:{y:{grid:{color:function(c){return c.tick.value===0?ZERO:GRID},
+          lineWidth:function(c){return c.tick.value===0?1.5:1}},border:{display:false},
+          ticks:{font:{size:11},callback:function(v){return (v<0?'−':'')+Math.abs(v).toLocaleString()}},
+          title:{display:true,text:'net penalty yards',font:{size:11}}},
+        x:{grid:{display:false},border:{color:GRID},
+          ticks:{font:{size:9},autoSkip:false,maxRotation:90,minRotation:90,
+            color:function(c){return net[c.index]&&net[c.index][0]==='CHI'?ORANGE:MUTED}}}}}});
+
+  var ty=[['Face mask',-52.8,5,10.6,1],['Defensive pass interference',-43.6,19,33.7,1],
+    ['Roughing the passer',-40.2,7,11.7,1],['Unnecessary roughness',-32.7,14,20.8,3],
+    ['Offensive pass interference',-18.6,7,8.6,8],['Offensive holding',-18.4,64,78.4,4],
+    ['Illegal use of hands',-5.4,7,7.4,14],['Defensive holding',21.2,28,23.1,24],
+    ['Illegal contact',35.4,13,9.6,29]];
+
+  new Chart(document.getElementById('p2'),{type:'bar',
+    data:{labels:ty.map(function(r){return r[0]+'  ['+r[4]+']'}),
+      datasets:[{data:ty.map(function(r){return r[1]}),
+        backgroundColor:ty.map(function(r){return r[1]<0?ORANGE:NAVY}),
+        borderRadius:3,borderSkipped:false,maxBarThickness:22}]},
+    options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,layout:{padding:{right:10}},
+      plugins:{legend:{display:false},tooltip:{callbacks:{label:function(c){var r=ty[c.dataIndex];
+        return [(r[1]<0?'−':'+')+Math.abs(r[1]).toFixed(1)+'% vs average',
+          r[2]+' called on Bears opponents','league average '+r[3].toFixed(1),
+          'rank '+r[4]+' of 32 (1 = fewest)']}}}},
+      scales:{x:{grid:{color:function(c){return c.tick.value===0?ZERO:GRID},
+          lineWidth:function(c){return c.tick.value===0?1.5:1}},border:{display:false},
+          ticks:{font:{size:11},callback:function(v){return (v<0?'−':'+')+Math.abs(v)+'%'}},
+          title:{display:true,text:'difference from league average',font:{size:11}}},
+        y:{grid:{display:false},border:{color:GRID},ticks:{font:{size:11.5}}}}}});
+
+  var sc=[['DET',188,20],['SF',214,24],['NYG',216,38],['CAR',227,29],['CIN',231,52],['MIA',231,28],['BAL',236,26],['NYJ',236,31],['SEA',240,46],['PHI',246,27],['KC',250,22],['ARI',251,31],['ATL',253,36],['PIT',253,37],['TEN',255,28],['IND',256,38],['LV',257,39],['HOU',260,33],['WAS',263,38],['CLE',264,29],['MIN',265,42],['NE',265,36],['LA',266,37],['DAL',268,55],['LAC',278,33],['JAX',281,44],['TB',283,41],['CHI',287,19],['BUF',292,29],['NO',294,22],['GB',305,36],['DEN',313,33]];
+  var fit=function(x){return 23.0+0.0417*x};
+
+  new Chart(document.getElementById('p3'),{type:'scatter',
+    data:{datasets:[
+      {label:'fit',type:'line',data:[{x:180,y:fit(180)},{x:320,y:fit(320)}],
+        borderColor:MUTED,borderWidth:2,borderDash:[6,4],pointRadius:0,fill:false},
+      {label:'others',data:sc.filter(function(r){return r[0]!=='CHI'}).map(function(r){return {x:r[1],y:r[2],t:r[0]}}),
+        backgroundColor:NAVY,pointRadius:5,pointHoverRadius:7},
+      {label:'residual',type:'line',data:[{x:287,y:19},{x:287,y:35}],
+        borderColor:ORANGE,borderWidth:2,borderDash:[3,3],pointRadius:0,fill:false},
+      {label:'pred',data:[{x:287,y:35,t:'Chicago predicted'}],backgroundColor:'transparent',
+        borderColor:ORANGE,borderWidth:2,pointRadius:9,pointStyle:'triangle'},
+      {label:'chi',data:[{x:287,y:19,t:'Chicago'}],backgroundColor:ORANGE,
+        pointRadius:9,pointHoverRadius:11}]},
+    options:{responsive:true,maintainAspectRatio:false,layout:{padding:14},
+      plugins:{legend:{display:false},
+        tooltip:{filter:function(c){return c.dataset.label!=='fit'&&c.dataset.label!=='residual'},
+          callbacks:{label:function(c){var p=c.raw;
+            return p.t+' — '+Math.round(p.x)+' deep attempts, '+Math.round(p.y*10)/10+' DPI drawn'}}}},
+      scales:{x:{min:178,max:322,grid:{color:GRID},border:{display:false},ticks:{font:{size:11}},
+          title:{display:true,text:'deep pass attempts (air yards ≥ 20)',font:{size:11}}},
+        y:{min:12,max:60,grid:{color:GRID},border:{display:false},ticks:{font:{size:11}},
+          title:{display:true,text:'DPI flags drawn on opponents',font:{size:11}}}}}});
+})();
+</script>
+</body>
+</html>
